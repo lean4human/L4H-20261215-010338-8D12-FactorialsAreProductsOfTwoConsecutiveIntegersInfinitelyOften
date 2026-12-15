@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "72cabc37952cafd1e3aa4a7b27320746b9a95313693ab84ed9be9c7e26b6c91a",
-      "source": {
-        "revision": "4a893b492eaef598c4c299be835eae2bb81782d6",
-        "path": "README.md",
-        "sha256": "002494e12c3bae810d23dcf7e0cd10f3f81813b242ea5dbed6dcf8328f704d47",
-        "authors": [
-          "Paul Erdős",
-          "Ronald Graham"
-        ],
-        "locator": "Printed page 76, PDF page 72, final sentence of the paragraph beginning “Another question”",
-        "prior_credit": "Erdős and Graham posed the span-one question. Berend and Osgood proved zero density, and Bui, Pratt, and Zaharescu proved a power-saving count. Florian Luca’s theorem gives finiteness under the full ABC conjecture. Daniel Veljjanoski formalized conditional divergence of the variable-factor minimum, which implies the conditional finiteness of the span-one cases."
-      },
       "reading": {
         "en": {
           "statement": "Are there infinitely many distinct integers $n \\ge 2$ such that $n!$ is the product of two consecutive positive integers? Equivalently, for every bound $N$, does there exist an integer $n > N$ with $n \\ge 2$ and a positive integer $a$ such that $n! = a(a+1)$?",
@@ -36,7 +23,44 @@
           "title": "阶乘能否无穷多次写成两个连续正整数的乘积（Erdős 第 393 题）",
           "value": "证明将表明，在任意给定的指标上界之后仍有这样的阶乘。否证将表明，所有这样的指标都落在同一个有界范围内，从而无条件回答原文的跨度一问题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "0! = 1! = 1，两个互异正整数的乘积至少为 2。n = 2 可取 a = 1，n = 3 可取 a = 2。即使允许负整数因子，跨度一的正积因子对也可同时取反并颠倒为正因子对。",
+        "correspondence": {
+          "conclusion": "对任意 N，存在 n > N 与正整数 a，使得 n ≥ 2 且 n! = a(a+1)。这就是跨度一出现无穷多次的肯定命题。",
+          "correspondence": "对每个 n ≥ 2，严格递增的整数因子若跨度一，则区间 [a,a+1] 恰容两个整数且两端必选。反之这对正因子给出跨度一，任何正跨度均至少为一，所以最小值正好为一。自然数集合无穷当且仅当无界。",
+          "definitions": "可变因子数的 f(n) 取互异正整数分解的最小正跨度 m。固定 t 的最小值只在恰有 t 个因子的分解内取。这里的 t 指一次分解因子的个数。",
+          "hypotheses": "N ∈ ℕ。所选指标 n ≥ 2，较小因子 a ≥ 1，较大因子 a+1 ≥ 2。目标命题不以 ABC 或其他未证猜想为前提。",
+          "reviewer": "site-review-1u2ax9WDPmc6Ox5_qmcK3V1e0qWVC8gMPRRoXOHUqTE",
+          "scope": "对应 ErGr80 惟一指定段末的跨度一子问。整体最小值、任意固定 t 的最小值、零密度、计数上界与 ABC 下的结论各有独立量词。Formal Conjectures 固定版第 120–128 行对应本题的无穷性。",
+          "source_statement": "ErGr80 印本第 76 页、PDF 第 72 页，Another question 段末句原文为 “We do not even know that this cannot be one infinitely often.” 其中 this 指 a_t − a_1 的最小值。"
+        },
+        "dependencies": "冻结 Target.lean 只导入 Mathlib，目标只用自然数、次序、乘法和 Nat.factorial。原页、固定索引与外部文献用于内容评审，Palomar 的 ABC 前提属于其定理。",
+        "domains": "冻结稿第 5、13、31、35 行与 Target.lean 第 3–5 行逐项相符。Lean 的自然数 N、n、a，非严格下界 2 ≤ n、严格下界 0 < a 与严格上界条件 N < n 给出两语中的约束。",
+        "evidence": {
+          "audit_sha256": "19a2830dca7d1ab06dd020c8ac1e1552a50051a7d97b03d28817aadcf3c4803d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5c87846fab35471768c2f57b90015065c60867a8feec10f04a9a44578bba78b7"
+        },
+        "nonvacuity": "n ≥ 2 时 1·2···n 给出正跨度分解，故可变因子数的正跨度最小值存在。2! = 1·2 和 3! = 2·3 验证两个小指标的实例，有限实例不决定无界量词。",
+        "preparer": "site-publication-4a893b492eaef598c4c299be835eae2bb81782d6",
+        "reviewer": "site-review-1u2ax9WDPmc6Ox5_qmcK3V1e0qWVC8gMPRRoXOHUqTE",
+        "source_sha256": "002494e12c3bae810d23dcf7e0cd10f3f81813b242ea5dbed6dcf8328f704d47",
+        "target_digest": "72cabc37952cafd1e3aa4a7b27320746b9a95313693ab84ed9be9c7e26b6c91a"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald Graham"
+        ],
+        "locator": "Printed page 76, PDF page 72, final sentence of the paragraph beginning “Another question”",
+        "path": "README.md",
+        "prior_credit": "Erdős and Graham posed the span-one question. Berend and Osgood proved zero density, and Bui, Pratt, and Zaharescu proved a power-saving count. Florian Luca’s theorem gives finiteness under the full ABC conjecture. Daniel Veljjanoski formalized conditional divergence of the variable-factor minimum, which implies the conditional finiteness of the span-one cases.",
+        "revision": "4a893b492eaef598c4c299be835eae2bb81782d6",
+        "sha256": "002494e12c3bae810d23dcf7e0cd10f3f81813b242ea5dbed6dcf8328f704d47"
+      },
+      "state": "ready",
+      "target_digest": "72cabc37952cafd1e3aa4a7b27320746b9a95313693ab84ed9be9c7e26b6c91a"
     }
   }
 }
