@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-010338-8D12-FactorialsAreProductsOfTwoConsecutiveIntegersInfinitelyOften",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "72cabc37952cafd1e3aa4a7b27320746b9a95313693ab84ed9be9c7e26b6c91a",
+      "source": {
+        "revision": "e6da379369b64b7fb81759617a76bbdb04f920e6",
+        "path": "README.md",
+        "sha256": "7d1b16daeaeb12350d9a6e16b058e2cd3db44cebfcf3de2a5e58c778a1b2e102",
+        "authors": [
+          "Paul Erdős",
+          "Ronald Graham"
+        ],
+        "locator": "Printed page 76, PDF page 72, final sentence of the paragraph beginning “Another question”",
+        "prior_credit": "Erdős and Graham posed the span-one question. Berend and Osgood proved zero density, and Bui, Pratt, and Zaharescu proved a power-saving count. Florian Luca’s theorem gives finiteness under the full ABC conjecture. Daniel Veljjanoski formalized conditional divergence of the variable-factor minimum, which implies the conditional finiteness of the span-one cases."
+      },
+      "reading": {
+        "en": {
+          "statement": "Are there infinitely many distinct integers $n \\ge 2$ such that $n!$ is the product of two consecutive positive integers? Equivalently, for every bound $N$, does there exist an integer $n > N$ with $n \\ge 2$ and a positive integer $a$ such that $n! = a(a+1)$?",
+          "title": "Can Infinitely Many Factorials Be Products of Two Consecutive Positive Integers? (Erdős Problem 393)",
+          "value": "A proof establishes that a factorial of this form occurs above every bound on the index. A disproof establishes that all such indices lie below a single bound and settles the span-one question without assuming the ABC conjecture."
+        },
+        "zh": {
+          "statement": "是否有无穷多个不同的整数 $n \\ge 2$，使得 $n!$ 是两个连续正整数的乘积？等价地，对每个上界 $N$，是否都存在整数 $n > N$ 且 $n \\ge 2$，以及正整数 $a$，使得 $n! = a(a+1)$？",
+          "title": "阶乘能否无穷多次写成两个连续正整数的乘积（Erdős 第 393 题）",
+          "value": "证明将表明，在任意给定的指标上界之后仍有这样的阶乘。否证将表明，所有这样的指标都落在同一个有界范围内，从而无条件回答原文的跨度一问题。"
+        }
+      }
+    }
+  }
 }
