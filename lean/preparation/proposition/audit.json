@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "N = 0 允许 n = 2 作见证。n = N 一律排除，N = 3 时两个已举小指标都不能作见证。",
+      "clause": "unbounded-index",
+      "conclusion": "若集合有界，它包含于有限区间。若它有限，可取最大元为上界，空集取零，从而得到无穷与无界双向等价。",
+      "definitions": "好指标指满足 n ≥ 2 且有正整数 a 实现 n! = a(a+1) 的自然数。无穷性针对指标集合。",
+      "dependencies": "这里只用自然数初始区间有限和有限自然数集合有上界。Lean 目标中没有使用额外定理作假设。",
+      "hypotheses": "N 遍取非负整数。n 与 a 的条件仍由同一存在量词内的其余合取式约束。",
+      "nonvacuity": "2、3 都是实际的好指标。任何事先固定的有限见证集都会在其最大元处用尽。",
+      "quantifiers": "全称 N : ℕ 在前，存在 n 和 a 在后。可为不同 N 选不同见证，且 n 严格超过 N。",
+      "scope_and_credit": "对应 ErGr80 印本第 76 页的 infinitely often 和固定 Formal Conjectures 第 120–128 行的集合无穷性。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 2 取 1 和 2 正好满足边界。n ≥ 2 时 1·2···n 给出一项候选跨度，最小值确实存在。",
+      "clause": "factorial-index-domain",
+      "conclusion": "删去 n = 0、1 不改变好指标集合，两处的阶乘都等于一而两个互异正因子的乘积至少为二。",
+      "definitions": "Nat.factorial n 对应普通自然数阶乘。源问题的 f(n) 是可变因子数下的最小正跨度。",
+      "dependencies": "使用 0! = 1! = 1 及自然数的良序性。固定 Formal Conjectures 第 45–61 行说明最小值及小指标约定。",
+      "hypotheses": "2 ≤ n 约束指标大小，0 < a 独立约束较小因子。因子正性不从指标条件推断。",
+      "nonvacuity": "n = 3 取 2 和 3。严格上界条件排除 n = N，但允许 n = N+1 且 n ≥ 2。",
+      "quantifiers": "每个自然数上界各自选择一个自然数指标，且同一个见证 n 同时满足 n > N 和 n ≥ 2。",
+      "scope_and_credit": "冻结稿第 5、31 行与 Target.lean 第 4–5 行固定同一下界。ErGr80 的原问题以正跨度的阶乘分解为对象。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a = 0 给出零积而 n! 恒正。a = 1 合法并实现 2!。若同时允许负因子，则负的相邻因子对可取反并换序。",
+      "clause": "positive-consecutive-factors",
+      "conclusion": "跨度一的正整数分解恰给出 a(a+1)，反之该乘积的两个正因子实现跨度一，且任何正跨度至少为一。",
+      "definitions": "跨度是最大因子减最小因子。两个端点相差一时，闭整数区间只有 a 与 a+1，严格递增保证各出现一次。",
+      "dependencies": "整数相邻性与自然数乘法足以完成双向推导。上游固定 Lean 第 45–61 行的集合定义给出同一端点约束。",
+      "hypotheses": "较小因子满足 0 < a，故 a+1 也为正且更大。同一个阶乘可以有其他分解。",
+      "nonvacuity": "3! 既可写成 2·3，也可写成 1·2·3。跨度一只要求存在第一种分解，第二种分解与之相容。",
+      "quantifiers": "对于每个见证指标只需一对因子。存在量词选较小因子 a，第二个因子由 a+1 唯一指定。",
+      "scope_and_credit": "对应 ErGr80 段中的严格排列和跨度一。固定 t = 2 的最小值与可变 t 的最小值可在其他跨度上不同。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a = 1 时等式成为 2 = 2!。n = 0、1 时，任何正整数 a 的乘积至少为 2。",
+      "clause": "factorial-product",
+      "conclusion": "中文与英文把 n! 写在等号左侧，Lean 把乘积写在左侧。等式对称性保证两个方向的同一关系。",
+      "definitions": "稿中的并列记号 a(a+1) 是乘法，括号先算加一。Lean 的 Nat.factorial n 是稿中的 n!。",
+      "dependencies": "使用 Mathlib 中的 Nat.factorial 与标准等式。Berend–Osgood、Bui–Pratt–Zaharescu 和 Luca 的定理可取固定多项式 P(X) = X(X+1)。",
+      "hypotheses": "等式所在的合取式同时给出 n > N、n ≥ 2 和 a > 0。所有变量都在自然数域。",
+      "nonvacuity": "n = 3、a = 2 给出 6 = 3!，检验乘法、加一括号和阶乘的参数各自落在正确变量上。",
+      "quantifiers": "在每个 N 选出的同一对 n 与 a 上检查等式，不要求对该 n 的所有因子都成立。",
+      "scope_and_credit": "对应冻结稿第 5、31 行和 Target.lean 第 5 行。Luca 命题 1 的条件有限性约束同一等式的全部正见证。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两种语言的 n ≥ 2 与 n > N 分别保留等号与严格性。2! = 1·2 是最小允许的实例。",
+      "clause": "chinese-statement",
+      "conclusion": "冻结中文陈述逐项对应 Target.lean 第 4–5 行。指标集合无穷等价于超过任意上界仍有见证。",
+      "definitions": "中文中的连续正整数由第 35 行明确为 a 与 a+1。第 31 行的 n! = a(a+1) 写明乘积约束。",
+      "dependencies": "同版 KaTeX 0.19.1 对中文及英文题面与假设各渲染十处行内公式。生成的 HTML 可见符号与 MathML 都已核对。",
+      "hypotheses": "中文明确要求 n ≥ 2、n > N 与 a 为正整数。第 35 行补明 N 遍取非负整数。",
+      "nonvacuity": "两语假设所说的其他分解可以同时存在。3! 的两因子分解与三因子分解验证这层含义。",
+      "quantifiers": "中文的「对每个上界」对应 ∀ N，随后「存在」对应同一作用域内的 n 和 a。「无穷多个不同」修饰指标。",
+      "scope_and_credit": "中文题名第 27 行、题面第 31 行、假设第 35 行与来源第 39 行均对回同版已保存译文。原问归于 Erdős 与 Graham。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5c87846fab35471768c2f57b90015065c60867a8feec10f04a9a44578bba78b7",
+  "repository": "lean4human/L4H-20261215-010338-8D12-FactorialsAreProductsOfTwoConsecutiveIntegersInfinitelyOften",
+  "reviewer_operation": "site-review-1u2ax9WDPmc6Ox5_qmcK3V1e0qWVC8gMPRRoXOHUqTE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "ErGr80 印本第 76 页、PDF 第 72 页的 Another question 段先定义互异因子的首尾跨度并提及固定或可变因子数，末句专问跨度一能否无穷次。互异整数的跨度为一时恰有两个因子且相邻。反之两个连续正因子实现绝对最小的正跨度。n = 0、1 的阶乘值为一，均无法实现该分解。对 n ≥ 2 此等价逐点成立，故取无穷多个指标与对每个自然数上界取更大见证是同一命题。冻结稿两语及 Target.lean 保留了所有量词与条件。",
+  "source_digest": "002494e12c3bae810d23dcf7e0cd10f3f81813b242ea5dbed6dcf8328f704d47",
+  "target_id": "proposition"
+}
